@@ -1,6 +1,6 @@
 Welcome to the client-form wiki!
 
-`
+```sh
 <Form {...{
 	controls: [
 		{
@@ -21,4 +21,4 @@ Welcome to the client-form wiki!
 	succeed: editSucceed, // bool, get it from the state
 	isSent: editDataSpin, // bool, get it from the state
 }}/>
-`
+```
