@@ -25,3 +25,23 @@ Welcome to the client-form wiki!
 ```
 
 ### Text Field
+
+{
+	type: item.type, // string,  specify input type attribute
+	onlyNumber: item.onlyNumber, // number, for numeric only field
+	key: item.name, // string
+	placeholder: item.placeholder, // optional string, specify input placeholder attribute
+	name: item.name, // string, specify input name and id attribute
+	label: item.label, // optional object, specify the label
+	value: '', // optional string or number, specify the field value
+	isRequired: true, // optional bool, specify if mandatory
+	isValid: true, // optional bool, specify if invalid
+	disabled: false, // optional bool, specify if the field must be disabled
+	errorMessage: '', // optional string, specify the error message
+	className: '', // optional string, specify the class
+	style: item.style, // optional object, specify the inline style
+	textAfter: item.textAfter, // optional object, specify a text after the input
+	updateOnChange: item.updateOnChange, // optional bool, specify if 
+	limitChar: item.limitChar, // optional number, limit char number
+	currency: item.currency, // optional bool, add a dot every 3 digit
+}
