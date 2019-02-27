@@ -25,7 +25,7 @@ Welcome to the client-form wiki!
 ```
 
 ### Text Field
-
+```sh
 {
 	type: item.type, // string,  specify input type attribute
 	onlyNumber: item.onlyNumber, // number, for numeric only field
@@ -45,3 +45,4 @@ Welcome to the client-form wiki!
 	limitChar: item.limitChar, // optional number, limit char number
 	currency: item.currency, // optional bool, add a dot every 3 digit
 }
+```
