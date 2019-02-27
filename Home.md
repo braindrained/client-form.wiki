@@ -1,5 +1,6 @@
 Welcome to the client-form wiki!
 
+### Minimal setting
 ```sh
 <Form {...{
 	controls: [
@@ -22,3 +23,5 @@ Welcome to the client-form wiki!
 	isSent: editDataSpin, // bool, get it from the state
 }}/>
 ```
+
+### Text Field
