@@ -65,17 +65,22 @@ Welcome to the client-form wiki!
 	default: true, // optional bool, specify the default value
 }
 
-customSvg example:
+**customSvg example**:
+
+	// this is just if you don't want to use jsx (you can just use jsx if you want)
+	import { createElement, Fragment } from 'react';
+	const el = createElement;
+
 	customSvg: {
 		svgProps: { width: 36, height: 24, viewBox: '0 0 36 24' },
-		forTrue: el(Fragment, {},
+		forTrue: el(Fragment, null,
 			el('rect', {
 				width: 30, height: 16, rx: 8, ry: 8, x: 4, y: 4,
 				style: { fill: 'rgb(0, 132, 255)', strokeWidth: 2, stroke: 'rgb(0, 132, 255)' }
 			}),
 			el('circle', { cx: 26, cy: 12, r: 7, style: { fill: 'rgb(255, 255, 255)' } })
 		),
-		forFalse: el(Fragment, {},
+		forFalse: el(Fragment, null,
 			el('rect', {
 				width: 30, height: 16, rx: 8, ry: 8, x: 4, y: 4,
 				style: { fill: 'rgb(216, 216, 223)', strokeWidth: 2, stroke: 'rgb(216, 216, 223)' } }),
