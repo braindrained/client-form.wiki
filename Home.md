@@ -65,7 +65,7 @@ Welcome to the client-form wiki!
 	default: true, // optional bool, specify the default value
 }
 
-**customSvg example**:
+customSvg example:
 
 	// this is just if you don't want to use jsx (you can just use jsx if you want)
 	import { createElement, Fragment } from 'react';
@@ -106,3 +106,41 @@ Welcome to the client-form wiki!
 	default: 1, // optional bool, string, number, specify the default value
 }
 ```
+
+### Select
+```sh
+{
+	name: 'camelCaseName', // string, specify input name and id attribute
+	label: { text: '', style: {}, className: '' }, // optional object, specify the label
+	value: 1, // optional string, number, bool, specify the field initial value
+	className: '', // optional string, specify the class
+	style: {}, // optional object, specify the inline style
+	options: [
+		{ value: 1, label: 'N.D.', className: 'first' },
+		{ value: 2, label: 'Yes', className: 'central' },
+		{ value: 3, label: 'No', className: 'last' },
+	],
+	default: 1, // optional bool, string, number, specify the default value
+	isRequired: true, // optional bool, specify if mandatory
+	disabled: false, // optional bool, specify if the field must be disabled
+	errorMessage: '', // optional string, specify the error message
+}
+```
+
+### TextArea
+```sh
+{
+	name: 'camelCaseName', // string, specify input name and id attribute
+	label: { text: '', style: {}, className: '' }, // optional object, specify the label
+	value: '', // optional string, specify the field initial value
+	placeholder: '', // optional string, specify input placeholder attribute
+	className: '', // optional string, specify the class
+	style: {}, // optional object, specify the inline style
+	isRequired: true, // optional bool, specify if mandatory
+	disabled: false, // optional bool, specify if the field must be disabled
+	errorMessage: '', // optional string, specify the error message
+	updateOnChange: false, // optional bool, specify if needed
+	limitChar: 4000, // optional number, limit char number
+}
+```
+
