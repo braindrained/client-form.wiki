@@ -13,14 +13,21 @@ Welcome to the client-form wiki!
 	],
 	sendButton: {
 		text: 'Save', // button value
-		errorText: 'Error saving data', // button value on error
-		succeedText: 'Saved!', // button value on success
 		style: { minWidth: 250, margin: '0 auto', float: 'none' }
 	},
-	sendForm: (e) => { this.sendForm(e); }, // your function that fetch data
-	key: 'randomKey',
-	succeed: editSucceed, // bool, get it from the state
-	isSent: editDataSpin, // bool, get it from the state
+	sendForm: (e) => {
+		const promise = new Promise((resolve, reject) => {
+			yourFetch({ dataObject: e }).then((x) => {
+				if (x.succeed) {
+					resolve({ succeed: true, message: 'success mesage' });
+				} else {
+					reject({ succeed: false, message: 'error message' });
+				}
+			});
+		});
+		return promise;
+	},
+	key: 'randomKey'
 }}/>
 ```
 
@@ -31,17 +38,48 @@ Welcome to the client-form wiki!
 	onlyNumber: false, // optional number, for numeric only field
 	placeholder: '', // optional string, specify input placeholder attribute
 	name: 'camelCaseName', // string, specify input name and id attribute
-	label: {}, // optional object, specify the label
+	label: { text: '', style: {}, className: '' }, // optional object, specify the label
 	value: '', // optional string or number, specify the field value
 	isRequired: true, // optional bool, specify if mandatory
-	isValid: true, // optional bool, specify if invalid
 	disabled: false, // optional bool, specify if the field must be disabled
 	errorMessage: '', // optional string, specify the error message
 	className: '', // optional string, specify the class
 	style: {}, // optional object, specify the inline style
-	textAfter: {}, // optional object, specify a text after the input
-	updateOnChange: false, // optional bool, specify if 
+	updateOnChange: false, // optional bool, specify if needed
 	limitChar: 20, // optional number, limit char number
 	currency: false, // optional bool, add a dot every 3 digit
+	unit: '€' // optional string or component, add unit on the right of the text input
+	autoComplete: 'new-password' // optional string, add a autocomplete attribute to the text input
 }
+```
+
+### CheckBox
+```sh
+{
+	name: 'camelCaseName', // string, specify input name and id attribute
+	label: { text: '', style: {}, className: '' }, // optional object, specify the label
+	value: false, // bool, specify the field value
+	className: '', // optional string, specify the class
+	style: {}, // optional object, specify the inline style
+	customSvg: {}, // optional object, override the checkbox appearence
+	default: true, // optional bool, specify the default value
+}
+
+### customSvg example:
+	customSvg: {
+		svgProps: { width: 36, height: 24, viewBox: '0 0 36 24' },
+		forTrue: el(Fragment, {},
+			el('rect', {
+				width: 30, height: 16, rx: 8, ry: 8, x: 4, y: 4,
+				style: { fill: 'rgb(0, 132, 255)', strokeWidth: 2, stroke: 'rgb(0, 132, 255)' }
+			}),
+			el('circle', { cx: 26, cy: 12, r: 7, style: { fill: 'rgb(255, 255, 255)' } })
+		),
+		forFalse: el(Fragment, {},
+			el('rect', {
+				width: 30, height: 16, rx: 8, ry: 8, x: 4, y: 4,
+				style: { fill: 'rgb(216, 216, 223)', strokeWidth: 2, stroke: 'rgb(216, 216, 223)' } }),
+			el('circle', { cx: 12, cy: 12, r: 7, style: { fill: 'rgb(255, 255, 255)' } })
+		)
+	}
 ```
