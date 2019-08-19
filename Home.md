@@ -61,11 +61,11 @@ Welcome to the client-form wiki!
 	value: false, // bool, specify the field value
 	className: '', // optional string, specify the class
 	style: {}, // optional object, specify the inline style
-	customSvg: {}, // optional object, override the checkbox appearence
+	customSvg: {}, // optional object, override the checkbox appearence, see above for usage
 	default: true, // optional bool, specify the default value
 }
 
-### customSvg example:
+customSvg example:
 	customSvg: {
 		svgProps: { width: 36, height: 24, viewBox: '0 0 36 24' },
 		forTrue: el(Fragment, {},
@@ -82,4 +82,22 @@ Welcome to the client-form wiki!
 			el('circle', { cx: 12, cy: 12, r: 7, style: { fill: 'rgb(255, 255, 255)' } })
 		)
 	}
+```
+
+### Radio
+```sh
+{
+	name: 'camelCaseName', // string, specify input name and id attribute
+	label: { text: '', style: {}, className: '' }, // optional object, specify the label
+	value: false, // bool, specify the field value
+	className: '', // optional string, specify the class
+	style: {}, // optional object, specify the inline style
+	options: [
+		{ value: 1, label: 'N.D.', className: 'first' },
+		{ value: 2, label: 'Yes', className: 'central' },
+		{ value: 3, label: 'No', className: 'last' },
+	],
+	hideRadio: false, // optional bool, override default radio appearence (specify className in options)
+	default: 1, // optional bool, string, number, specify the default value
+}
 ```
